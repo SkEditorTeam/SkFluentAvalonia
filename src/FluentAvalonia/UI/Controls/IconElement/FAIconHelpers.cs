@@ -122,7 +122,11 @@ public static class FAIconHelpers
 
     internal static FAIconElement CreateFromUnknown(FAIconSource src)
     {
-        if (src is FABitmapIconSource bis)
+        if (src == null)
+        {
+            return null;
+        }
+        else if (src is FABitmapIconSource bis)
         {
             return CreateBitmapIconFromBitmapIconSource(bis);
         }
