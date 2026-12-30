@@ -279,7 +279,7 @@ public sealed class FATabViewListView : ListBox
 
         if (_initialPoint.HasValue)
         {
-            if (!_isInDrag || !_isInReorder)
+            if (!_isInDrag && !_isInReorder)
             {
                 var currentPoint = args.GetPosition(this);
                 var delta = currentPoint - _initialPoint.Value;

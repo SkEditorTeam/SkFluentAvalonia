@@ -169,11 +169,16 @@ internal class LiveReorderHelper
     {
         // This estimates the container index given the current pointer position
         var panel = ItemsPanelRoot;
-        if (panel is VirtualizingStackPanel vsp)
+        var orientationOpt = _owner.GetLogicalOrientation();
+        if (orientationOpt is { } orientation && panel is VirtualizingStackPanel or StackPanel)
         {
+            if (_cachedContainerBounds == null || _cachedContainerBounds.Count == 0)
+            {
+                return -1;
+            }
+            
             var firstRealized = _firstCachedContainerIndex;
             var lastRealized = firstRealized + _cachedContainerBounds.Count - 1;
-            var orientation = vsp.Orientation;
             var movedItems = _movedItems.AsSpan();
             int closestIndex = -1;
             double closestDist = double.PositiveInfinity;
@@ -207,6 +212,11 @@ internal class LiveReorderHelper
                 }
             }
 
+            if (closestIndex == -1)
+            {
+                return -1;
+            }
+
             if (requestingInsertionIndex)
             {
                 if (orientation == Orientation.Horizontal)
@@ -227,51 +237,8 @@ internal class LiveReorderHelper
 
             return closestIndex;
         }
-        else if (panel is StackPanel sp)
-        {
-            //var children = sp.Children;
-            //var orientation = sp.Orientation;
-            //var movedItems = _movedItems.AsSpan();
-
-            //for (int i = 0; i < children.Count; i++)
-            //{
-            //    // If the item is currently in our MovedItems list, it may not be 
-            //    // where it usually is, so we can't test the actual Bounds or we'll
-            //    // estimate the wrong index, but we have the original bounds saved
-            //    if (IsInMovedItems(movedItems, i, out var rc))
-            //    {
-            //        if (rc.Contains(dragPoint))
-            //        {
-            //            return i;
-            //        }
-            //    }
-            //    else
-            //    {
-            //        // The item is not in moved items, so it is safe to use the Bounds directly
-            //        if (children[i].Bounds.Contains(dragPoint))
-            //        {
-            //            return i;
-            //        }
-            //    }
-            //}
-        }
 
         return -1;
-
-        //static bool IsInMovedItems(ReadOnlySpan<MovedItem> items, int sourceIndex, out Rect srcRect)
-        //{
-        //    foreach (var item in items)
-        //    {
-        //        if (item.sourceIndex == sourceIndex)
-        //        {
-        //            srcRect = item.sourceRect;
-        //            return true;
-        //        }
-        //    }
-
-        //    srcRect = default;
-        //    return false;
-        //}
     }
 
     private void StartLiveReorderTimer()

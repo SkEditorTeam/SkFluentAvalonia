@@ -198,7 +198,7 @@
 
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
-                <VirtualizingStackPanel Orientation="Horizontal" />
+                <StackPanel Orientation="Horizontal" />
             </ItemsPanelTemplate>
         </Setter>
         <Setter Property="Template">

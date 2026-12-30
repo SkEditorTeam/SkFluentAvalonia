@@ -511,10 +511,10 @@ public partial class FATabView : TemplatedControl
             UpdateTabContent();
         }
 
-        if (_itemsPresenter != null)
+        if (_itemsPresenter == null)
         {
             _itemsPresenter = _listView.Presenter;
-            _itemsPresenter.SizeChanged += OnItemsPresenterSizeChanged;
+            _itemsPresenter?.SizeChanged += OnItemsPresenterSizeChanged;
         }
         
         var scrollViewer = _listView.Scroller;
