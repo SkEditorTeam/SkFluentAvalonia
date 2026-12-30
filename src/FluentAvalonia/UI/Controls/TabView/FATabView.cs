@@ -759,6 +759,7 @@ public partial class FATabView : TemplatedControl
     private void OnListViewDragItemsStarting(object sender, DragItemsStartingEventArgs args)
     {
         //_isItemBeingDragged = true;
+        _isDraggingSelf = true;
 
         var item = args.Items[0];
         var tab = FindTabViewItemFromDragItem(item);
@@ -784,6 +785,8 @@ public partial class FATabView : TemplatedControl
 
     private void OnListViewDragEnter(object sender, DragEventArgs args)
     {
+        if (_isDraggingSelf) return;
+        
         foreach (var item in TabItems)
         {
             if (ContainerFromItem(item) is FATabViewItem tvi)
@@ -804,6 +807,7 @@ public partial class FATabView : TemplatedControl
     private void OnListViewDragItemsCompleted(object sender, DragItemsCompletedEventArgs args)
     {
         //_isItemBeingDragged = false;
+        _isDraggingSelf = false;
 
         // Selection may have changed during drag if dragged outside, so we update SelectedIndex again.
         if (_listView != null)
@@ -1700,6 +1704,7 @@ public partial class FATabView : TemplatedControl
     private bool _isItemDraggedOver;
     private double? _expandedWidthForDragOver;
     //private bool _isInTabTearOutLoop;
+    private bool _isDraggingSelf;
 
     private static double c_tabMinimumWidth = 48d;
     private static double c_tabMaximumWidth = 200d;
